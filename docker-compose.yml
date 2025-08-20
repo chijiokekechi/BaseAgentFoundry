@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - BING_API_KEY=${BING_API_KEY}
+      - DATABASE_URL=postgresql+psycopg2://agent:agent@db:5432/agent
+      - VECTOR_BACKEND=qdrant
+      - QDRANT_URL=http://qdrant:6333
+      - ALLOW_DOMAINS=docs.python.org,pypi.org,developer.mozilla.org,arxiv.org
+      - BLOCKED_DOMAINS=facebook.com,tiktok.com
+      - CODE_EXEC_NETWORK=false
+      - CODE_EXEC_TIMEOUT_S=15
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+      - qdrant
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_PASSWORD=agent
+      - POSTGRES_USER=agent
+      - POSTGRES_DB=agent
+    ports:
+      - "5433:5432"
+  qdrant:
+    image: qdrant/qdrant:v1.8.2
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+volumes:
+  qdrant_storage:

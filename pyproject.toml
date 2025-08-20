@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exploratory-ai-agent"
+version = "1.0.0"
+description = "Production-ready AI Agent platform with FastAPI, tools, memory, and vector stores."
+authors = [{name="Your Name"}]
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["./"]
+addopts = "-q"
